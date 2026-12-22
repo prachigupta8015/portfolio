@@ -153,10 +153,18 @@ export function Hero() {
             />
           </div>
 
+          {/* Static job title: visible at a glance, before the typewriter runs */}
+          <motion.p
+            variants={heroEntranceItemVariants}
+            className="text-accent mt-5 text-[clamp(1.15rem,2.2vw,1.6rem)] font-semibold tracking-[-0.01em]"
+          >
+            {version.role}
+          </motion.p>
+
           {/* Role line with dynamic typewriter and blinking caret */}
           <motion.div
             variants={heroEntranceItemVariants}
-            className="text-muted text-role mt-7 flex min-h-[1.6em] flex-wrap items-center gap-1.5 leading-snug"
+            className="text-muted text-role mt-4 flex min-h-[1.6em] flex-wrap items-center gap-1.5 leading-snug"
           >
             <span className="text-muted font-normal">{version.pre}</span>
             <Typewriter phrases={version.typed} />
@@ -197,7 +205,7 @@ export function Hero() {
               {version.availability?.open && (
                 <>
                   <span aria-hidden="true" className="max-sm:hidden">
-                    ·
+                    •
                   </span>
                   <span className="whitespace-nowrap max-sm:basis-full">
                     {version.availability.text}

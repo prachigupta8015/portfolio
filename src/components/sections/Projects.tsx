@@ -35,8 +35,10 @@ export function Projects() {
               highlights={project.highlights}
               tags={project.tags}
               href={project.link}
+              links={project.links}
               image={project.image}
               imagePosition={project.imagePosition}
+              imageFit={project.imageFit}
               gallery={project.gallery}
               meta={project.meta}
               status={project.status}

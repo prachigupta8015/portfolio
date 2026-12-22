@@ -11,6 +11,8 @@ export interface ProjectCarouselProps {
   images: string[];
   title: string;
   imagePosition?: "top" | "center";
+  /** "cover" crops to fill the frame; "contain" shows the whole screenshot. */
+  imageFit?: "cover" | "contain";
   /** Hide prev/next/dot buttons, e.g. when the carousel sits inside an <a>. */
   interactive?: boolean;
   className?: string;
@@ -30,6 +32,7 @@ export function ProjectCarousel({
   images,
   title,
   imagePosition = "top",
+  imageFit = "cover",
   interactive = true,
   className,
 }: ProjectCarouselProps) {
@@ -116,11 +119,23 @@ export function ProjectCarousel({
               loading="lazy"
               draggable={false}
               className={cn(
-                "object-cover transition-transform duration-500 ease-out",
-                imagePosition === "center" ? "object-center" : "object-top"
+                "transition-transform duration-500 ease-out",
+                imageFit === "contain"
+                  ? "object-contain"
+                  : cn(
+                      "object-cover",
+                      imagePosition === "center" ? "object-center" : "object-top"
+                    )
               )}
             />
           );
+          // Full screens sit inset in the frame, clear of the dots below.
+          const content =
+            imageFit === "contain" ? (
+              <div className="absolute inset-x-3 top-3 bottom-8">{img}</div>
+            ) : (
+              img
+            );
           return (
             <div
               key={src}
@@ -130,7 +145,7 @@ export function ProjectCarousel({
               aria-hidden={i !== active}
               className="relative h-full w-full shrink-0 snap-center"
             >
-              {img}
+              {content}
             </div>
           );
         })}

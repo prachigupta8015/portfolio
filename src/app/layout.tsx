@@ -23,9 +23,9 @@ export const viewport: Viewport = {
   ],
 };
 
-const SITE_TITLE = "Prachi Gupta — Frontend & React Native Engineer";
+const SITE_TITLE = "Prachi Gupta — React Native & Frontend Engineer";
 const SITE_DESCRIPTION =
-  "Portfolio of Prachi Gupta, a Frontend & React Native Engineer with 2+ years of experience shipping production web and mobile apps with React, React Native, and TypeScript.";
+  "Portfolio of Prachi Gupta, a React Native & Frontend Engineer with 2+ years of experience shipping production iOS, Android, and web apps with React Native, React, and TypeScript, including AI-powered features and Play Store and App Store releases.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -35,13 +35,14 @@ export const metadata: Metadata = {
   authors: [{ name: "Prachi Gupta" }],
   keywords: [
     "Prachi Gupta",
-    "Frontend Engineer",
     "React Native Developer",
-    "React",
-    "Next.js",
-    "TypeScript",
+    "React Native Engineer",
+    "Frontend Engineer",
     "Mobile App Developer",
+    "iOS and Android Developer",
     "React Developer",
+    "TypeScript",
+    "AI features",
     "Portfolio",
   ],
   openGraph: {

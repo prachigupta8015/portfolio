@@ -251,7 +251,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
                   priority
                   fill
                   sizes="23.5rem"
-                  className="object-cover object-top grayscale-[0.35] transition-[filter] duration-500"
+                  className="object-cover object-[50%_35%] grayscale-[0.35] transition-[filter] duration-500"
                 />
               ) : (
                 <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#a5b4fc] via-[#c7d2fe] to-[#dbe4ff] text-[#14152a] dark:from-[#353c6e] dark:via-[#222749] dark:to-[#14162b] dark:text-[#ecebf3]">

@@ -5,7 +5,20 @@ import { cn } from "@/lib/cn";
 import { TagList } from "./TagList";
 import { ProjectCarousel } from "./ProjectCarousel";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faLink } from "@fortawesome/free-solid-svg-icons";
+import {
+  faArrowDown,
+  faArrowUpRightFromSquare,
+  faLink,
+} from "@fortawesome/free-solid-svg-icons";
+import { faGithub } from "@fortawesome/free-brands-svg-icons";
+import { Button } from "./Button";
+import type { ProjectLink } from "@/data/types";
+
+const LINK_ICONS = {
+  download: faArrowDown,
+  github: faGithub,
+  external: faArrowUpRightFromSquare,
+};
 
 export interface ListItemProps {
   title: string;
@@ -21,7 +34,9 @@ export interface ListItemProps {
   logoText?: string;
   image?: string;
   imagePosition?: "top" | "center";
+  imageFit?: "cover" | "contain";
   gallery?: string[];
+  links?: ProjectLink[];
   meta?: string;
   status?: string;
   isProject?: boolean;
@@ -56,7 +71,9 @@ export function ListItem({
   logoText,
   image,
   imagePosition = "top",
+  imageFit = "cover",
   gallery = [],
+  links = [],
   meta,
   status,
   isProject,
@@ -78,6 +95,7 @@ export function ListItem({
               images={viewerImages}
               title={title}
               imagePosition={imagePosition}
+              imageFit={imageFit}
               interactive={!href}
               className="mx-auto aspect-[4/5] w-full max-w-[22rem] sm:mx-0 sm:max-w-[18rem] min-[861px]:max-w-none"
             />
@@ -183,6 +201,29 @@ export function ListItem({
 
         {/* Tags */}
         {tags && tags.length > 0 && <TagList tags={tags} className="mt-3" />}
+
+        {/* Action buttons (not rendered inside a row link: links cannot nest) */}
+        {!href && links.length > 0 && (
+          <div className="mt-5 flex flex-wrap gap-3">
+            {links.map((link, i) => (
+              <Button
+                key={link.href}
+                variant={i === 0 ? "primary" : "outline"}
+                href={link.href}
+                external={/^(https?:)?\/\//.test(link.href)}
+                className="px-5 py-[0.7rem] text-[0.9rem]"
+              >
+                {link.icon && (
+                  <FontAwesomeIcon
+                    icon={LINK_ICONS[link.icon]}
+                    className="mr-2 h-3.5 w-3.5"
+                  />
+                )}
+                {link.label}
+              </Button>
+            ))}
+          </div>
+        )}
       </div>
     </>
   );

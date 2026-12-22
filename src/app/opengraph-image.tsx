@@ -1,11 +1,11 @@
 import { ImageResponse } from "next/og";
 
 // Social preview card shown when the portfolio link is shared (LinkedIn, Slack, X, etc.).
-export const alt = "Prachi Gupta — Frontend & React Native Engineer";
+export const alt = "Prachi Gupta — React Native & Frontend Engineer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const TAGS = ["React", "React Native", "TypeScript", "Next.js", "AI features"];
+const TAGS = ["React Native", "React", "TypeScript", "iOS & Android", "AI features"];
 
 export default function Image() {
   return new ImageResponse(
@@ -48,7 +48,7 @@ export default function Image() {
               color: "#9aa8ff",
             }}
           >
-            Frontend & React Native Engineer
+            React Native & Frontend Engineer
           </div>
           <div
             style={{
@@ -58,7 +58,7 @@ export default function Image() {
               color: "#8d8fa3",
             }}
           >
-            2+ years · 3 client apps shipped · Web, iOS & Android
+            2+ years · Play Store & App Store releases · iOS, Android & Web
           </div>
         </div>
 

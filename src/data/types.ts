@@ -14,17 +14,31 @@ export interface ExpertiseItem {
   skills: string[];
 }
 
+export interface ProjectLink {
+  label: string;
+  href: string;
+  /** Icon shown before the label. */
+  icon?: "download" | "github" | "external";
+}
+
 export interface ProjectItem {
   title: string;
   desc: string;
   /** Optional result-first bullet points. */
   highlights?: string[];
   tags: string[];
-  /** Public URL (store listing, live site, repo). Omit for private client work. */
+  /** Makes the whole row a link (hides carousel controls). Omit for private client work. */
   link?: string;
+  /** Buttons under the project (download, source code, live demo). Keeps the carousel usable. */
+  links?: ProjectLink[];
   image?: string;
   /** Thumbnail crop anchor. Defaults to "top" (suits phone screenshots). */
   imagePosition?: "top" | "center";
+  /**
+   * How screenshots fill the 4:5 frame. "cover" (default) crops to fill it;
+   * "contain" shows each full screen, letterboxed, without changing the frame size.
+   */
+  imageFit?: "cover" | "contain";
   /** Extra screenshots shown as a phone-shaped thumbnail strip. */
   gallery?: string[];
   meta?: string;

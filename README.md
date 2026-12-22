@@ -1,6 +1,6 @@
-# Prachi Gupta — Frontend & React Native Engineer
+# Prachi Gupta — React Native & Frontend Engineer
 
-Personal portfolio of **Prachi Gupta**, a Frontend & React Native Engineer with 2+ years of experience shipping production web and mobile apps in React, React Native, and TypeScript. Open to **Frontend Developer**, **Mobile Application Developer**, and **React Developer** roles.
+Personal portfolio of **Prachi Gupta**, a React Native & Frontend Engineer with 2+ years of experience shipping production cross-platform mobile apps (iOS & Android) and web apps with React Native, React, and TypeScript. Open to **React Native Developer**, **Mobile Application Developer**, and **Frontend / React Developer** roles.
 
 - **GitHub:** [prachigupta8015](https://github.com/prachigupta8015)
 - **LinkedIn:** [in/prachigupta8015](https://www.linkedin.com/in/prachigupta8015)
@@ -10,32 +10,29 @@ Personal portfolio of **Prachi Gupta**, a Frontend & React Native Engineer with 
 
 | | |
 | --- | --- |
-| **Experience** | Software Engineer, Frontend at Daffodil Software (Sep 2024 – present) |
-| **Delivered** | 3 client apps: 2 React Native (iOS + Android) and 1 React web platform |
-| **Impact** | 35% faster page loads · 20+ dependency conflicts resolved in legacy React upgrades · shared form engine reused across projects |
-| **Core stack** | React, React Native, Next.js, TypeScript, Redux Toolkit / RTK Query, Tailwind CSS, Firebase |
+| **Experience** | Software Engineer – React Native & Frontend at Daffodil Software (Sep 2024 – present) |
+| **Domains** | Healthcare, education, and transportation client apps |
+| **Highlights** | End-to-end Play Store & App Store releases · AI lesson-planning assistant · HealthKit & Health Connect sync engine · Razorpay payments |
+| **Core stack** | React Native, React, TypeScript, Redux Toolkit, MMKV, Firebase, React Navigation |
 
 ## Featured work
 
-All three are client projects under NDA, so the portfolio shows screenshots and write-ups instead of public code.
+The first two are client projects under NDA, so the portfolio shows screenshots and write-ups instead of public code.
 
-### 1. School Management Platform: Web + Mobile
-A React web portal for school administration and a React Native app for 5 roles (Student, Parent, Teacher, Guard, Escort), on a shared backend.
-- AI-powered assessments: question generation by difficulty, plus automated scoring against answer keys
-- Role-based navigation and access control from a single iOS/Android codebase
-- Live school-bus tracking (GPS + Google Maps), Socket.IO community feed, Firebase push notifications
+### 1. School Management Platform: AI, Mobile, Web
+- AI lesson-planning assistant with AI-suggested content, AI-generated images, and formatted PDF export
+- End-to-end Android and iOS releases with Remote Config force-update and maintenance screens
+- FCM + Crashlytics with deep linking, Razorpay payments, offline caching with MMKV, live GPS bus tracking
 
-### 2. Longevity Health App
-A bilingual (English/Arabic) iOS and Android health app that turns wearable and lab data into biomarker insights.
-- Full RTL support with i18next and type-checked translation keys
-- Apple HealthKit and Google Health Connect sync
-- Skia biomarker charts, a tappable SVG body map, 18+ themed and accessible components, secure token storage
+### 2. Healthcare App: Mobile (iOS & Android)
+- Platform-agnostic health data sync engine over HealthKit and Health Connect, with backfill, lookback, and per-metric retry
+- Bilingual Arabic/English experience with full RTL, native fonts, and runtime direction switching
+- Notification foundation with pre-permission prompt and per-channel preferences; Jest tests for sync and time-zone logic
 
-### 3. Vehicle Tracking System: Performance & Modernization
-A transportation management web platform with real-time vehicle, trip, and route dashboards.
-- 35% faster page loads through lazy loading, code splitting, and server-side pagination
-- React upgraded across major versions with 20+ peer-dependency conflicts resolved
-- Legacy screens refactored into reusable, typed components
+### 3. NearCall: Peer-to-Peer Video Calling App (Android, personal project)
+- Video calls between two Android phones on the same Wi-Fi with no cloud backend: no internet, account, or server needed
+- WebRTC (ICE/SDP) audio and video with WebSocket signaling and mDNS/NSD discovery
+- Kotlin native modules on React Native's New Architecture (TurboModules, Fabric), Zustand for UI state
 
 ## About this site
 
