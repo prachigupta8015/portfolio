@@ -1,4 +1,9 @@
-import React from "react";
+"use client";
+
+import React, { useState } from "react";
+import Image from "next/image";
+import { VERSIONS } from "@/data/versions";
+import { DEFAULT_VERSION_KEY } from "@/lib/constants";
 
 /**
  * Next.js App Router Root Loading Component.
@@ -6,6 +11,16 @@ import React from "react";
  * Features the signature organic morphing blob without generic progress bars.
  */
 export default function Loading() {
+  const { name, photo } = VERSIONS[DEFAULT_VERSION_KEY];
+  const [imageFailed, setImageFailed] = useState(false);
+  const initials = name
+    .split(" ")
+    .map((word) => word[0])
+    .filter(Boolean)
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+
   return (
     <div
       role="status"
@@ -36,23 +51,35 @@ export default function Loading() {
             }}
           />
 
-          {/* Morphing core with PG monogram */}
+          {/* Morphing core with portrait or initials fallback */}
           <div
             className="relative z-10 flex h-full w-full items-center justify-center overflow-hidden border border-[var(--line)] bg-gradient-to-br from-[#a5b4fc] via-[#c7d2fe] to-[#dbe4ff] text-[#14152a] dark:from-[#353c6e] dark:via-[#222749] dark:to-[#14162b] dark:text-[#ecebf3] shadow-lg"
             style={{
               animation: "blob-morph 12s ease-in-out infinite",
             }}
           >
-            <span className="text-3xl font-extrabold tracking-tight sm:text-4xl">
-              PG
-            </span>
+            {photo && !imageFailed ? (
+              <Image
+                src={photo}
+                alt={`Portrait of ${name}`}
+                fill
+                priority
+                sizes="8rem"
+                className="object-cover object-[50%_35%]"
+                onError={() => setImageFailed(true)}
+              />
+            ) : (
+              <span className="text-3xl font-extrabold tracking-tight sm:text-4xl">
+                {initials}
+              </span>
+            )}
           </div>
         </div>
 
         {/* Name and role */}
         <div className="flex flex-col items-center gap-1">
           <h2 className="text-lg font-semibold tracking-[-0.02em] text-[var(--fg)]">
-            Prachi Gupta
+            {name}
           </h2>
           <p className="text-sm text-[var(--muted)]">
             Software Engineer
